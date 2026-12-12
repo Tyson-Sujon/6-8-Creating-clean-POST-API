@@ -51,13 +51,20 @@ const productController = async(req:IncomingMessage,res:ServerResponse)=>{
   } else if(method === "POST" && url === "/products") {
     // "abcd" => "a", "b", "c", "d" => "abc"
     const body = await bodyParser(req);
-    console.log(body);
+    // console.log(body);
+    const newProduct = {
+      id : Date.now(),
+      // spreade operator ?
+      ...body 
+    };
+    console.log(newProduct);
+    
     
 
      res.writeHead(201,{"content-type" : "application/json"}); //201 is created CURD number
     res.end(JSON.stringify({
         message:"product retrive succesfully",
-        // data: product,
+        data: newProduct,
    }),
     );
   }
