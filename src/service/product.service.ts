@@ -9,8 +9,8 @@ const result = fs.readFileSync(filePath, 'utf-8')
 // console.log(result);
 return JSON.parse(result);
 
-//  export const createProduct = (payload: any) => {
-//     fs.writeFileSync(filePath, payload);
-// }
+ export const createProduct = (payload: any) => {
+    fs.writeFileSync(filePath, payload);
+}
 
 };
