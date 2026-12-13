@@ -1,7 +1,7 @@
 // product.controller file er moddhe sob somoy product er CRUD(e.g:create,get,put,delete ai operation gula rakha hoi)
 
 import { IncomingMessage, ServerResponse } from 'http';
-import { productService } from '../service/product.service';
+import { createProduct, productService } from '../service/product.service';
 import type { Iproduct } from '../types/product';
 import { bodyParser } from '../utils/parseBody';
 
@@ -57,7 +57,12 @@ const productController = async(req:IncomingMessage,res:ServerResponse)=>{
       // spreade operator ?
       ...body 
     };
-    console.log(newProduct);
+    // console.log(newProduct);
+
+    const products = productService(); // [{}, {}]
+    products.push(newProduct); // [{}, {} {new product}]
+    createProduct(products);
+
     
     
 
